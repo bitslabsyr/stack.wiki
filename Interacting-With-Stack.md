@@ -13,7 +13,6 @@ Listed below are the accessible methods. Further down are detailed instructions 
 * *get_project_detail()*: Returns all information on a current project and the collectors it owns
 * *get_collector_detail()*: Returns the detail for a single collector
 * *set_collector_detail()*: Creates a new collector for a given project account
-* *set_network_status()* & *set_collector_status()*: Used to set start/stop flags in the database. Not used by users
 * *get_network_detail()*: Returns the detail for a network module for a given account. Not used directly by users
 
 **Controller Methods**
@@ -26,7 +25,9 @@ Listed below are the accessible methods. Further down are detailed instructions 
 
 ---
 
-A wrapper/API for interacting with custom methods for interacting with our Mongo instances. All functions return a standard JSON-like response of:
+## __main__.py
+
+Users should call __main__.py from the main directory to interact with STACK, which in turn will invoke one of the functions above dependent upon the params passed. All calls return a standard JSON response of:
 
     {'status': 'x', 'message': 'xxxxx'}
 
@@ -34,15 +35,25 @@ WHERE
 * status = 1 on success; 0 on failure
 * message = ‘success’ or ‘failure'
 
-Additional data may be contained in this JSON response depending on the function, as detailed below. The standard CLI syntax for interacting with the DB wrapper is:
+Additional data may be contained in this JSON response depending on the function, as detailed below.
+
+To invoke a DB wrapper method, the standard syntax is:
 
      python __main__.py db {db_method} {params}
 
 WHERE
-* db_method - from the list of accessible methods below
+* db_method - from the list of accessible methods above
 * params - listed below for each method
 
-## setup()
+Similarly, to invoke a Controller method, the standard syntax is:
+
+      python __main__.py controller {controller_method} {params}
+
+Below we have documented how to call each wrapper method using this syntax.
+
+### DB Methods
+
+**setup()**
 
 Creates the initial config DB and populates with a list of project accounts. Also sets up that project account’s own personal config database. It will return a failed status if duplicate accounts are inputted.
 
@@ -168,3 +179,5 @@ For a project account, sets up a config doc for the given collector within the u
 ## set_network_status() & set_collector_status()
 
 These two methods handle flag interaction for STACK scripts and are not called directly as part of the DB wrapper. Instead, these two functions are called by the STACK Controller. In STACK v1.0 all flag interaction has been abstracted away from the front-end.
+
+### Controller Methods
