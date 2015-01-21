@@ -1,8 +1,6 @@
 Installing STACK
 =========
 
-Welcome to STACK! This doc will take you through the installation of STACK and will guide you through the basic setup of a data collection process.
-
 **_This documentation assumes the following:_**
 
 * You know how to use ssh.
@@ -12,13 +10,11 @@ Welcome to STACK! This doc will take you through the installation of STACK and w
 
 In addition, this doc is geared towards working on a Linux system (for testing we use Ubuntu). We've tried to link to external documentation where installation diverges if you are using other systems.
 
-Finally, the instructions below detail how to install STACK. To learn more about STACK semantics, or how to interact with the app in more detail, [refer to our wiki](https://github.com/bitslabsyr/stack/wiki).
-
 ## Step 1) Download STACK
 
-First, clone the 'wb' branch of this repo to your local machine:
+First, clone this repo to your local machine:
 
-    git clone -b wb https://github.com/bitslabsyr/stack.git
+    git clone https://github.com/bitslabsyr/stack.git
 
 Next, make sure to install the required Python libraries  outlined in the _requirements.txt_ file. We use pip to install and manage dependencies:
 
@@ -45,9 +41,7 @@ These steps are detailed below.
 
 **Project Account Setup**
 
-TODO - wiki link
-
-STACK uses "project accounts" to maintain ownership over collection processes. A project account can own multiple collection processes that run concurrently. _To learn more about project accounts and STACK configuration, [see the wiki](#)_.
+STACK uses "project accounts" to maintain ownership over collection processes. A project account can own multiple collection processes that run concurrently.
 
 After cloning the STACK repo to your local machine, move into the main directory and activate the _setup.py_ script:
 
@@ -106,10 +100,6 @@ There a three processes to start to have STACK running in full: collector, proce
 * _Collectors_: A specific collector used to scrape data for a given set of filters. Multiple can be created/run for each project account.
 * _Processors_: This processes raw tweet files written by a collector. Only one processor can be run for a given project account.
 * _Inserters_: A process that takes processed tweets and inserts them into MongoDB. Only one inserter can be run for a given project account.
-
-TODO - wiki
-
-To learn more about STACK processes and architecture, [please consult our wiki](#).
 
 **Starting a Collector**
 

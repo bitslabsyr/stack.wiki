@@ -6,7 +6,7 @@ Welcome to the STACK Wiki.
 
 We are in active development to further improve STACK over time. For now, refer to the sections below for more info on how to work with STACK.
 
-* [Installation & Setup](Installation.md)
+* [Installation & Setup](https://github.com/bitslabsyr/stack/wiki/Installation)
 * [Interacting w/ STACK](#)
 * [DB & Architecture](#)
 * [File Structure](#)
