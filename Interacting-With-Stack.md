@@ -170,7 +170,7 @@ _CLI Syntax_
 
     python __main__.py db get_collector_detail [project_id] [collector_id]
 
-**Response**
+_Response_
 
     {
       'status': 0|1,
@@ -187,11 +187,11 @@ _Params_
 * project_id
 * network
 
-**CLI Syntax**
+_CLI Syntax_
 
     python __main__.py db get_network_detail [project_id] [network]
 
-**Response**
+_Response_
 
     {
       'status': 0|1,
@@ -237,15 +237,6 @@ These two methods handle flag interaction for STACK scripts and are not called d
 The Controller methods are used universally to start, stop, and restart collectors, data processors, and inserters with the following universal syntax:
 
     python __main__.py controller collect|process|insert start|stop|restart [project_id] [collector_id|network]
-
-Upon success of invoking a controller method, the program will return the following:
-
-    Flags set!
-    Initializing daemon...
-
-This means your process is now running in the background. If the command failed, a response like the following will be returned:
-
-    Please try again!
 
 Detailed below is the specific start, stop, and restart syntax for each of the three process types. To learn more about the difference b/t collectors, data processors, and inserters, please consult the DB & Architecture section of the wiki.
 
