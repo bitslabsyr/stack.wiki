@@ -194,25 +194,3 @@ There are three types of processes that can be run individually or concurrently,
 **Inserters** - Inserters take the processed data files from the processor and insert the information into the MongoDB data storage database. Inserters also _work at a network level_: they handle all processed data for a given social network for a project account. Therefore, if a project account is running multiple Twitter collectors, all these data will be inserted together into a single project database.
 
 _NOTE_ - If you wish to have multiple storage databases, simply create multiple project accounts.
-
-**File Structure**
-
-    /stack
-      /stack
-        /out
-          ...
-        /twitter
-          ...
-        __init__.py
-        controller.py
-        daemon.py
-        db.py
-      .gitignore
-      __main__.py
-      setup.py
-      test.py
-      requirements.txt
-      README.md
-      INSTALL.md
-      LICENSE
-      license.txt
