@@ -8,9 +8,9 @@ We are in active development to further improve STACK over time. For now, refer 
 
 * [Installation & Setup](https://github.com/bitslabsyr/stack/wiki/Installation)
 * [Interacting w/ STACK](https://github.com/bitslabsyr/stack/wiki/Interacting-With-Stack)
-* [DB & Architecture](#)
+* [Database & STACK Architecture](#)
 * [File Structure](#)
-* [Network Modules](#)
+* [Network Modules & Debugging](#)
 
 You can cite this repository:
 
