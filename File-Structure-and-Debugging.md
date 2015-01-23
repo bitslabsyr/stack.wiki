@@ -197,4 +197,54 @@ WHERE
 
 ## Debugging
 
-TODO
+Many types of errors can occur when collecting social data, whether it be with an API connection or during processing and insertion. Below we have detailed the errors we have encountered and how our application handles them, in addition to how how to debug each.
+
+In short, we maintain and adapt our connection for the following errors:
+
+* SSL Errors
+* Processing Exceptions
+* Stream Rate Limiting
+* 420 Rate Limits & 503 Service Unavailable error codes
+
+For all other errors, we are required to disconnect in full:
+
+* Timeout Errors
+* None 420/503 error codes
+* Twitter disconnect messages
+
+**Stream Connection Errors** - Errors that sometimes occur when maintaining a persistent HTTP connection to a social API.
+
+* _Timeout Errors_: Occurs when our HTTP connection times out for an unknown reason
+    * Solution - We need to disconnect and shut down
+    * Debugging - Timeout errors are logged in the log files in the /stack/stack/twitter/logs directory
+
+* _SSL Errors_: A security issues with our connection
+    * Solution - Decrementally attempt to reconnect until successful
+    * Debugging - SSL errors are logged in the /stack/stack/twitter/logs directory
+
+**Processing Exceptions**: Raw data cannot be processed successfully for some reason, often due to an encoding glitch.
+
+* _Raw Data_: Raw data from the social API cannot be written to a raw data file
+    * Solution - Raw data is logged in the /stack/stack/twitter/logs dir
+
+* _Processing/Insertion Error_: An item in a raw data file cannot be processed and/or inserted into the database.
+    * Solution - The item is written to an error file (/stack/stack/twitter/error_tweets|error_inserted_tweets)
+
+**Twitter Error Messages**: An error occurs with our connection to the Twitter Streaming API. You can review connections [Twitter error codes here](https://dev.twitter.com/streaming/overview/connecting).
+
+* _Stream Rate Limiting_: Occurs when a given collection exceeds the maximum amount of data that can be retrieved through free use of the Streaming API (1% of total Twitter traffic.)
+    * Solution - Continue as normal, and log the amount of tweets missed
+    * Debugging - Logged amounts are in the MongoDB project config database
+
+* _Rate Limiting / Service Unavailable_: Occurs when our connection is temporarily paused (rate limited) or unavailable.
+    * Solution - Decrementally retry our connection until successful
+    * Debugging - Each retry is logged in both log files (/stack/stack/twitter/logs) and the daemon out files (/stack/stack/out)
+
+* _All Other Error Codes_: All other error codes are unfortunately fatal and require a full disconnect
+    * Solution - Disconnect in full from the Streaming API
+    * Debugging - Disconnect process is logged in both log files (/stack/stack/twitter/logs) and the daemon out files (/stack/stack/out)
+
+**Twitter Disconnect Messages**: Sometimes Twitter explicitly asks us to disconnect from the API. Disconnection messages [are listed here](https://dev.twitter.com/streaming/overview/messages-types#disconnect_messages).
+
+* Solution - Disconnect in full from the Streaming API
+* Debugging - Disconnect process is logged in both log files (/stack/stack/twitter/logs) and the daemon out files (/stack/stack/out)
