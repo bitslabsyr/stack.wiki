@@ -228,6 +228,32 @@ _Response_
 
     {'status': 0|1, 'message': 'Success'|'Failed'}
 
+#### update_collector_detail()
+
+Once a collector has been created, call this method to update the given collector's details. You specify the parameter to be updated via the command line call. Only one parameter can be updated at a given time.
+
+_CLI Syntax_
+
+    python __main__.py update_collector_detail [collector_param]
+
+_Collector Params_
+
+* collector_name: Used to change the collector's name
+* api: Used to change which API the collector filters from
+* oauth: Used to change OAuth info used to authenticate with the network
+* terms: Add new term(s) and/or change the collection status of an existing term. When called will prompt for the following info:
+    * Term: the term value
+    * Collect: 0 (for false) or 1 (for true)
+    * Continue [y/n]: y to update more terms, n to terminate
+* languages: set new language codes
+* locations: set new location codes
+
+_NOTE_ - For languages and locations, an update will overwrite existing codes. Be sure to include a full list of codes upon update.
+
+_Response_
+
+    {'status': 0|1, 'message': 'Successful'|'Failed'}
+
 #### set_network_status() & set_collector_status()
 
 These two methods handle flag interaction for STACK scripts and are not called directly as part of the DB wrapper. Instead, these two functions are called by the STACK Controller. In STACK v1.0 all flag interaction has been abstracted away from the front-end.
