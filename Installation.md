@@ -14,18 +14,11 @@ In addition, this doc is geared towards working on a Linux system (for testing w
 
 First, clone this repo to your local machine:
 
-    git clone https://github.com/bitslabsyr/stack.git
+    sudo git clone https://github.com/bitslabsyr/stack.git
 
 Next, make sure to install the required Python libraries  outlined in the _requirements.txt_ file. We use pip to install and manage dependencies:
 
-    pip install -r requirements.txt
-
-We also use Python's virtualenv to manage our development environments. To setup a virtual environment for STACK, simply run virtualenv's setup command and then activate the environment:
-
-    virtualenv env
-    . env/bin/activate
-
-You can learn more about pip [here](https://pypi.python.org/pypi/pip) and virtualenv [here](http://virtualenv.readthedocs.org/en/latest/).
+    sudo pip install -r requirements.txt
 
 **Note** - We use Python 2.7.6 for STACK.
 
@@ -46,7 +39,7 @@ STACK uses "project accounts" to maintain ownership over collection processes. A
 After cloning the STACK repo to your local machine, move into the main directory and activate the _setup.py_ script:
 
     cd stack
-    python setup.py
+    sudo python setup.py
 
 The setup script initializes the Mongo database with important configuration information, as well as creates your user account. The script will prompt you for the following information:
 
@@ -62,7 +55,7 @@ Each project account can instantiate multiple **collectors** that will scrape da
 
 To create a collector, first run the following command from the main STACK diretcory:
 
-    python __main__.py db set_collector_detail
+    sudo python __main__.py db set_collector_detail
 
 You will then be prompted to provide the following configuration information for the collector:
 
@@ -105,17 +98,17 @@ There a three processes to start to have STACK running in full: collector, proce
 
 To start a collector, you'll need to pass both a project_id and collector_id to STACK via the console. First, get your project accounts ID:
 
-    $ python __main__.py db auth [project_name] [password]
+    $ sudo python __main__.py db auth [project_name] [password]
     {"status": 1, "message": "Success", "project_id": "your_id_value"}
 
 Then, using the project_id returned above, find a list of your collectors and their ID values:
 
-    $ python __main__.py db get_collector_ids [project_id]
+    $ sudo python __main__.py db get_collector_ids [project_id]
     {"status": 1, "collectors": [{"collector_name": [your_collector_name], "collector_id": [your_collector_id]}]}
 
 Finally, using the project_id and collector_id values returned above, start the given collector for the project account of your choice:
 
-    python __main__.py controller collect start [project_id] [collector_id]
+    sudo python __main__.py controller collect start [project_id] [collector_id]
 
 Your collector is now running!
 
@@ -123,7 +116,7 @@ Your collector is now running!
 
 To start a processor, the syntax is very similar to the collector start command above. Here though, you only need to pass a project account ID:
 
-    python __main__.py controller process start [project_id] twitter
+    sudo python __main__.py controller process start [project_id] twitter
 
 Your processor is now running!
 
@@ -131,7 +124,7 @@ Your processor is now running!
 
 To start an inserter, follow the syntax for starting a processor, but instead calling the "insert" command instead:
 
-    python __main__.py controller insert start [project_id] twitter
+    sudo python __main__.py controller insert start [project_id] twitter
 
 Your inserter is now running!
 

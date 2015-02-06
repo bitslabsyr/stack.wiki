@@ -38,7 +38,7 @@ Additional data may be contained in this JSON response depending on the function
 
 To invoke a DB wrapper method, the standard syntax is:
 
-     python __main__.py db {db_method} {params}
+     sudo python __main__.py db {db_method} {params}
 
 WHERE
 
@@ -47,7 +47,7 @@ WHERE
 
 Similarly, to invoke a Controller method, the standard syntax is:
 
-      python __main__.py controller {controller_method} {params}
+      sudo python __main__.py controller {controller_method} {params}
 
 Below we have documented how to call each wrapper method using this syntax.
 
@@ -65,7 +65,7 @@ _NOTE_ - This function is called separately via the _setup.py_ script. The scrip
 
 _CLI Syntax_
 
-    python setup.py
+    sudo python setup.py
 
 _Response_
 
@@ -82,11 +82,11 @@ _Params_
 
 _CLI Syntax_
 
-    python __main__.py db auth [project_name] [password]
+    sudo python __main__.py db auth [project_name] [password]
 
 _Example_
 
-    python __main__.py db auth test_account 1234
+    sudo python __main__.py db auth test_account 1234
 
 _Response_
 
@@ -102,7 +102,7 @@ Returns a list of all project accounts listed in the master config DB.
 
 _CLI Syntax_
 
-    python __main__.py db get_project_list
+    sudo python __main__.py db get_project_list
 
 _Response_
 
@@ -123,7 +123,7 @@ _Params_
 
 _CLI Syntax_
 
-    python __main__.py db get_collector_ids [project_id]
+    sudo python __main__.py db get_collector_ids [project_id]
 
 _Response_
 
@@ -143,7 +143,7 @@ _Params_
 
 _CLI Syntax_
 
-    python __main__.py db get_project_detail [project_id]
+    sudo python __main__.py db get_project_detail [project_id]
 
 _Response_
 
@@ -168,7 +168,7 @@ _Params_
 
 _CLI Syntax_
 
-    python __main__.py db get_collector_detail [project_id] [collector_id]
+    sudo python __main__.py db get_collector_detail [project_id] [collector_id]
 
 _Response_
 
@@ -189,7 +189,7 @@ _Params_
 
 _CLI Syntax_
 
-    python __main__.py db get_network_detail [project_id] [network]
+    sudo python __main__.py db get_network_detail [project_id] [network]
 
 _Response_
 
@@ -234,7 +234,7 @@ Once a collector has been created, call this method to update the given collecto
 
 _CLI Syntax_
 
-    python __main__.py update_collector_detail [collector_param]
+    sudo python __main__.py update_collector_detail [collector_param]
 
 _Collector Params_
 
@@ -262,7 +262,7 @@ These two methods handle flag interaction for STACK scripts and are not called d
 
 The Controller methods are used universally to start, stop, and restart collectors, data processors, and inserters with the following universal syntax:
 
-    python __main__.py controller collect|process|insert start|stop|restart [project_id] [collector_id|network]
+    sudo python __main__.py controller collect|process|insert start|stop|restart [project_id] [collector_id|network]
 
 Detailed below is the specific start, stop, and restart syntax for each of the three process types. To learn more about the difference b/t collectors, data processors, and inserters, please consult the DB & Architecture section of the wiki.
 
@@ -279,7 +279,7 @@ _Params_
 
 _CLI Syntax_
 
-    python __main__.py controller collect start|stop|restart [project_id] [collector_id]
+    sudo python __main__.py controller collect start|stop|restart [project_id] [collector_id]
 
 _Upon Start_ - If successful, the script will return the following response, indicating the process is now running in the background:
 
@@ -301,7 +301,7 @@ _Params_
 
 _CLI Syntax_
 
-    python __main__.py controller process start|stop|restart [project_id] twitter
+    sudo python __main__.py controller process start|stop|restart [project_id] twitter
 
 _Upon Start_ - If successful, the script will return the following response, indicating the process is now running in the background:
 
@@ -323,7 +323,7 @@ _Params_
 
 _CLI Syntax_
 
-    python __main__.py controller insert start|stop|restart [project_id] twitter
+    sudo python __main__.py controller insert start|stop|restart [project_id] twitter
 
 _Upon Start_ - If successful, the script will return the following response, indicating the process is now running in the background:
 
