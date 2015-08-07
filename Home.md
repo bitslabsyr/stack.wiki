@@ -10,6 +10,7 @@ We are in active development to further improve STACK over time. For now, refer 
 * [Interacting w/ STACK](https://github.com/bitslabsyr/stack/wiki/Interacting-With-Stack)
 * [Database & STACK Architecture](https://github.com/bitslabsyr/stack/wiki/Database-And-STACK-Architecture)
 * [File Structure & Debugging](https://github.com/bitslabsyr/stack/wiki/File-Structure-and-Debugging)
+* [Verifying The collection is running](https://github.com/bitslabsyr/stack/wiki/Collection-Verification)
 
 You can cite this repository:
 
