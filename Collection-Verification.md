@@ -1,0 +1,57 @@
+# Verification that a collection is running
+
+## Check processes on the command line: 
+ps –aux | grep python 
+Verify that three processes are running that look like:
+python __main__.py controller collect restart 54ccfc300603632dcbdff02c 54ccfc660603632dd2ccf1a4
+python __main__.py controller process start 54ccfc300603632dcbdff02c twitter
+python __main__.py controller insert start 54ccfc300603632dcbdff02c twitter
+*If one or more of these is missing, something is broken
+*Note that if the machine has multiple collections running there can be more than 3 of these, but there should be three running for each active collection.
+
+Check mongo: 
+From the command line, execute: mongo
+*if mongo does not open, the process may have failed
+From within mongo, execute the command: show dbs
+Identify the database you want to check, e.g. POTUS1_54cc09df1ed75a10b8ca9f07
+Execute the command: use POTUS1_54cc09df1ed75a10b8ca9f07
+Execute the command: db.tweets.count
+Exit mongo
+*you should be back the Ubuntu command line
+
+Check files:
+If all three of the processes are running and working correctly, then specific files should exist in key directories. 
+Navigate to the stack directory and the network collector.
+/home/wacekav/stack/stack/twitter
+
+Raw collection files:
+We generally expect one .json file in the raw director. If no files exist, the collector may not be working. If more than one file exists, the processor may have stopped.
+
+Navigate into the raw_tweets_<database id> directory 
+Execute command: ls
+*If the directory is empty, the collector is not working.
+
+Verify one or more files exist that follow the standard naming convention. Starts with date and time format: YYYYMMDD-HH-<name of collection>-<collection id>-tweets_out.json. One file in the directory should have a timestamp less than one hour old. So HH should be the current hour on the current day on at least one file. Example file name:
+20150807-07-potustrack2-54ccfc300603632dcbdff02c-54ccfc660603632dd2ccf1a4-tweets_out.json
+
+*Note that if the most recent file is more than an hour old, the date and time stamp indicates when the processor stopped working.
+
+Processing files: When the raw dir has more than one file
+Note that if there is more than one file in the raw collection dir, the processor may have stopped working even if the process (see the ps –aux command above) is running. 
+To find out how many files are in the directory, execute: ls | grep –c json
+Files are processed fairly quickly with the default processor, so running this command every minute or two should show a reduction in the number of files in the folder.
+*Note: if the number of files is growing or staying the same, the processor may not be working.
+
+Processing files: When the raw dir has a single file of if the number of files is declining
+Navigate to the tweet_archive_<collection id> directory
+Verify that two files exist that have time stamps of more than one, but less than two hours old, e.g.
+20150807-06-potustrack2-54ccfc300603632dcbdff02c-54ccfc660603632dd2ccf1a4-tweets_out.json
+20150807-06-potustrack2-54ccfc300603632dcbdff02c-54ccfc660603632dd2ccf1a4-tweets_out_processed.json
+
+Insert queue file
+This directory may have zero or more files in it. If zero, it may have processed the last file and correctly inserted data into mongo. If there are many files, the inserter may have stopped. Alternately, if there are many it may be that the previous data processing step has been restarted and is plowing through a backlog of data. Since insertion can take longer than the previous data process step, files can reasonably back up in the directory. In this case, watch the number of files or that new files are moving into the directory while others are moving out.
+
+Navigate to insert_queue_<collection id>
+Execute ls
+To find out how many files are in the directory, execute: ls | grep –c json
+
