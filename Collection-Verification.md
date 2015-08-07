@@ -5,20 +5,25 @@ There are multiple things that need to be checked to verify that all three of th
 ## Check processes on the Ubuntu command line: 
     ps –aux | grep python 
 Verify that three processes are running that look like:
-python __main__.py controller collect restart 54ccfc300603632dcbdff02c 54ccfc660603632dd2ccf1a4
-python __main__.py controller process start 54ccfc300603632dcbdff02c twitter
-python __main__.py controller insert start 54ccfc300603632dcbdff02c twitter
+    python __main__.py controller collect restart 54ccfc300603632dcbdff02c 54ccfc660603632dd2ccf1a4
+    python __main__.py controller process start 54ccfc300603632dcbdff02c twitter
+    python __main__.py controller insert start 54ccfc300603632dcbdff02c twitter
+
 *If one or more of these is missing, something is broken
 *Note that if the machine has multiple collections running there can be more than 3 of these, but there should be three running for each active collection.
 
-Check mongo: 
-From the command line, execute: mongo
+## Check mongo: 
+From the command line, execute: 
+    mongo
+
 *if mongo does not open, the process may have failed
-From within mongo, execute the command: show dbs
+From within mongo, execute the command: 
+    show dbs
 Identify the database you want to check, e.g. POTUS1_54cc09df1ed75a10b8ca9f07
 Execute the command: use POTUS1_54cc09df1ed75a10b8ca9f07
 Execute the command: db.tweets.count
 Exit mongo
+
 *you should be back the Ubuntu command line
 
 Check files:
