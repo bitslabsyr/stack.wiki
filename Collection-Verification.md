@@ -1,7 +1,9 @@
 # Verification that a collection is running
 
-## Check processes on the command line: 
-ps –aux | grep python 
+There are multiple things that need to be checked to verify that all three of the processes are running and collecting or processing data.
+
+## Check processes on the Ubuntu command line: 
+    ps –aux | grep python 
 Verify that three processes are running that look like:
 python __main__.py controller collect restart 54ccfc300603632dcbdff02c 54ccfc660603632dd2ccf1a4
 python __main__.py controller process start 54ccfc300603632dcbdff02c twitter
