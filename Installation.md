@@ -39,12 +39,13 @@ STACK uses "project accounts" to maintain ownership over collection processes. A
 After cloning the STACK repo to your local machine, move into the main directory and activate the _setup.py_ script:
 
     cd stack
-    sudo python setup.py
+    sudo python __main__.py db create_project
 
 The setup script initializes the Mongo database with important configuration information, as well as creates your user account. The script will prompt you for the following information:
 
 * _Project Name_: A unique account name for your project. STACK calls all login accounts "projects" and allows for multiple projects at once.
 * _Password_: A password for your project account.
+* _Email_: An email for used for project notifications.
 * _Description_: A short description for your project account.
 
 If the script returns a successful execution notice, you will be able to start creating and running collection processes for that account. You can rerun the setup.py script to create new accounts.
