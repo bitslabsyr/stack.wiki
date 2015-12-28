@@ -1,8 +1,8 @@
-# STACK Wiki
+# STACKS Wiki
 
-Welcome to the STACK Wiki.
+Welcome to the STACKS Wiki.
 
-**STACK** is the Social Media Tracker, Aggregator, and Collector Toolkit, maintained at the Syracuse University iSchool. The current production release is v1.0. STACK aims to let researchers quickly spin up data collection projects and monitor progress over time.
+**STACKS** is the Social Media Tracker, Aggregator, and Collector Toolkit at Syracuse, maintained at the Syracuse University iSchool. The current production release is v1.0. STACK aims to let researchers quickly spin up data collection projects and monitor progress over time.
 
 We are in active development to further improve STACK over time. For now, refer to the sections below for more info on how to work with STACK.
 
