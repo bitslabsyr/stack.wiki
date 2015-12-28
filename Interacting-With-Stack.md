@@ -55,17 +55,16 @@ Below we have documented how to call each wrapper method using this syntax.
 
 #### setup()
 
-Used to create a new project account. In addition to saving the project accounts name, password, and description, this function also saves standard configuration information for the account.It will return a failed status if duplicate accounts are inputted.
-
-_NOTE_ - This function is called separately via the _setup.py_ script. The script will prompt a user to input the required information:
+Used to create a new project account. In addition to saving the project accounts name, password, email, and description, this function also saves standard configuration information for the account. It will return a failed status if duplicate accounts are inputted.
 
 * Project Name: A name for the project account
 * Password: An account password
+* Email: Used for project notifications
 * Description: A short account description
 
 _CLI Syntax_
 
-    sudo python setup.py
+    sudo python __main__.py db create_project
 
 _Response_
 
