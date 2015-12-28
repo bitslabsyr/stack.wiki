@@ -14,7 +14,7 @@ We are in active development to further improve STACK over time. For now, refer 
 
 You can cite this repository:
 
-Hemsley, J., Ceskavich, B., Tanupabrungsun, S. (2014). STACK (Version 1.0). Syracuse University, School of Information Studies.
+Hemsley, J., Ceskavich, W., Tanupabrungsun, S. (2014). STACK (Version 1.0). Syracuse University, School of Information Studies.
 
 Retrieved from https://github.com/bitslabsyr/stack
 
