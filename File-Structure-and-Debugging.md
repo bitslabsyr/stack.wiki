@@ -3,22 +3,18 @@
 The current file structure of a fully setup STACK instance looks as follows:
 
     /stack
-      /stack
-        /out
+      /app
+        /facebook
+          __init__.py
+          collect.py
+          facebook.py
+          insert.py
+          process.py
+        /static
+          ...
+        /templates
           ...
         /twitter
-          /error_inserted_tweets
-            ...
-          /error_tweets
-            ...
-          /insert_queue
-            ...
-          /raw_tweets
-            ...
-          /tweet_archive
-            ...
-          /logs
-            ...
           __init__.py
           mongoBatchInsert.py
           platform.ini
@@ -28,15 +24,48 @@ The current file structure of a fully setup STACK instance looks as follows:
           tweetstream.py (deprecated)
         __init__.py
         controller.py
-        db.py
+        decorators.py
+        forms.py
+        models.py
+        processes.py
+        tasks.py
+        views.py
+      /data
+        /[project-name]-[project-id]
+          /facebook
+            /archive
+              ...
+            /error
+              ...
+            /queue
+              ...
+            /raw
+              ...
+          /twitter
+            /archive
+              ...
+            /insert_queue
+              ...
+            /raw
+              ...
+      /out
+        /[project-name]-[project-id]
+          /logs
+            ...
+          /std
+            ...
+          /pid
+            ...
       .gitignore
       __main__.py
-      setup.py
-      test.py
-      requirements.txt
-      README.md
+      config.py
+      install
       INSTALL.md
       LICENSE
+      README.md
+      requirements.txt
+      run.py
+      run.wsgi
       license.txt
 
 The directories signaled with '...' include important log files that can be referenced by researchers. See below for details on each.
