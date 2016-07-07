@@ -1,0 +1,64 @@
+Step 1 - Update all dependencies
+     
+     sudo apt-get update
+
+Step 2 - Install Mongo (http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)
+
+     sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 \              
+  --recv 7F0CEB10
+    
+echo "deb http://repo.mongodb.org/apt/ubuntu "$(lsb_release -sc)"/mongodb-org/3.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.0.list
+
+     sudo apt-get update
+
+     sudo apt-get install -y mongodb-org
+
+     sudo service mongod start
+
+Step 3 - Install Git (https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-14-04)
+
+    sudo apt-get install git
+  git config —global user.name “Your Name"
+  git config —global user.email “email@test.com"
+
+Step 4 - Install Rabbit MQ (https://www.digitalocean.com/community/tutorials/how-to-install-and-manage-rabbitmq)
+
+     echo "deb http://www.rabbitmq.com/debian/ testing main" >>     
+  /etc/apt/sources.list
+     
+     sudo curl http://www.rabbitmq.com/rabbitmq-signing-key-public.asc | sudo apt-key add -
+
+      sudo apt-get update
+   sudo apt-get install rabbitmq-server
+
+Step 5 - Setup Apache2 (https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-ubuntu-14-04-lts)
+
+     sudo apt-get install apache2
+     
+     Setup stack.conf in sites-available/
+
+         Copy the file /etc/apache2/sites-available/stack.conf verbatim and you should be good to go!
+
+
+     sudo a2ensite path/to/stack.conf
+
+Step 5b - Install mod_wsgi (https://www.digitalocean.com/community/tutorials/how-to-deploy-a-flask-application-on-an-ubuntu-vps)
+
+      sudo apt-get install libapache2-mod-wsgi python-dev
+   sudo a2enmod wsgi
+
+Step 6 - Install pip (https://pip.pypa.io/en/latest/installing.html)
+
+     sudo apt-get install python-pip
+
+Step 7 - Install STACK
+
+     git clone -b facebook \     
+   https://github.com/bitslabsyr/stack.git
+  
+     pip install -r
+     sudo chmod a+rw /var/www/
+
+Final Step - Restart Apache
+
+     sudo service apache2 restart
