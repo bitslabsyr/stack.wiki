@@ -1,3 +1,5 @@
+STACK has a front end that hasn't been tested much. It requires some additional installation steps. This page should be updated and clarified as it is copied from an old Evernote page. This page also installs STACK, but more detail about installing STACK can be found on other pages. We could use some help testing this install and making sure the documentation is useful and accurate.
+
 Step 1 - Update all dependencies
      
      sudo apt-get update
