@@ -1,9 +1,11 @@
 **Installation**
 
 Install git
+
 https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-14-04
 
 Install pip
+
 https://www.liquidweb.com/kb/how-to-install-pip-on-ubuntu-14-04-lts/
 
 **Problems with MongoDB**
