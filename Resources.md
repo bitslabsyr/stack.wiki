@@ -1,6 +1,7 @@
 **Installation**
 
-**UBUNTU 14.04**
+**UBUNTU 14.x**
+
 Install git
 
 https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-14-04
@@ -9,7 +10,7 @@ Install pip
 
 https://www.liquidweb.com/kb/how-to-install-pip-on-ubuntu-14-04-lts/
 
-**UBUNTU 16.04**
+**UBUNTU 16.x**
 
 Install pip
 
