@@ -1,15 +1,14 @@
 STACK has a front end that hasn't been tested much. It requires some additional installation steps. This page should be updated and clarified as it is copied from an old Evernote page. This page also installs STACK, but more detail about installing STACK can be found on other pages. We could use some help testing this install and making sure the documentation is useful and accurate.
 
-Step 1 - Update all dependencies
+# Step 1 - Update all dependencies
      
      sudo apt-get update
 
-Step 2 - Install Mongo (http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)
+# Step 2 - Install [Mongo](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/)
 
-     sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 \              
-  --recv 7F0CEB10
+     sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
     
-echo "deb http://repo.mongodb.org/apt/ubuntu "$(lsb_release -sc)"/mongodb-org/3.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.0.list
+     echo "deb http://repo.mongodb.org/apt/ubuntu "$(lsb_release -sc)"/mongodb-org/3.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.0.list
 
      sudo apt-get update
 
@@ -17,50 +16,52 @@ echo "deb http://repo.mongodb.org/apt/ubuntu "$(lsb_release -sc)"/mongodb-org/3.
 
      sudo service mongod start
 
-Step 3 - Install Git (https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-14-04)
+# Step 3 - Install [Git](https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-14-04)
 
     sudo apt-get install git
-  git config —global user.name “Your Name"
-  git config —global user.email “email@test.com"
+    
+    git config —global user.name “Your Name"
+    
+    git config —global user.email “email@test.com"
 
-Step 4 - Install Rabbit MQ (https://www.digitalocean.com/community/tutorials/how-to-install-and-manage-rabbitmq)
+# Step 4 - Install [Rabbit MQ](https://www.digitalocean.com/community/tutorials/how-to-install-and-manage-rabbitmq)
 
-     echo "deb http://www.rabbitmq.com/debian/ testing main" >>     
-  /etc/apt/sources.list
+     echo "deb http://www.rabbitmq.com/debian/ testing main" >> /etc/apt/sources.list
      
      sudo curl http://www.rabbitmq.com/rabbitmq-signing-key-public.asc | sudo apt-key add -
 
-      sudo apt-get update
-   sudo apt-get install rabbitmq-server
+     sudo apt-get update
+     
+     sudo apt-get install rabbitmq-server
 
-Step 5 - Setup Apache2 (https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-ubuntu-14-04-lts)
+# Step 5 - Setup [Apache2](https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-ubuntu-14-04-lts)
 
      sudo apt-get install apache2
      
-     Setup stack.conf in sites-available/
+## Setup stack.conf in ```sites-available/```
 
-         Copy the file /etc/apache2/sites-available/stack.conf verbatim and you should be good to go!
-
+Copy the file /etc/apache2/sites-available/stack.conf verbatim and you should be good to go!
 
      sudo a2ensite path/to/stack.conf
 
-Step 5b - Install mod_wsgi (https://www.digitalocean.com/community/tutorials/how-to-deploy-a-flask-application-on-an-ubuntu-vps)
+## Install [mod_wsgi](https://www.digitalocean.com/community/tutorials/how-to-deploy-a-flask-application-on-an-ubuntu-vps)
 
-      sudo apt-get install libapache2-mod-wsgi python-dev
-   sudo a2enmod wsgi
+     sudo apt-get install libapache2-mod-wsgi python-dev
+     
+     sudo a2enmod wsgi
 
-Step 6 - Install pip (https://pip.pypa.io/en/latest/installing.html)
+# Step 6 - Install [pip](https://pip.pypa.io/en/latest/installing.html)
 
      sudo apt-get install python-pip
 
-Step 7 - Install STACK
+# Step 7 - Install STACK
 
-     git clone -b facebook \     
-   https://github.com/bitslabsyr/stack.git
+     git clone https://github.com/bitslabsyr/stack.git
   
      pip install -r
+     
      sudo chmod a+rw /var/www/
 
-Final Step - Restart Apache
+# Final Step - Restart Apache
 
      sudo service apache2 restart
