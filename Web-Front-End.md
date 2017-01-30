@@ -88,27 +88,3 @@ Replace $YOUR_SERVER_NAME with your server address and $ADMIN_EMAIL with your ad
 # Final Step - Restart Apache
 
      sudo service apache2 restart
-     sudo a2ensite path/to/stack.conf
-
-## Install [mod_wsgi](https://www.digitalocean.com/community/tutorials/how-to-deploy-a-flask-application-on-an-ubuntu-vps)
-
-     sudo apt-get install libapache2-mod-wsgi python-dev
-     
-     sudo a2enmod wsgi
-
-# Step 6 - Install [pip](https://pip.pypa.io/en/latest/installing.html)
-
-     sudo apt-get install python-pip
-
-# Step 7 - Install STACK
-
-     git clone https://github.com/bitslabsyr/stack.git
-  
-     pip install -r
-     
-     sudo chmod a+rw /var/www/
-
-# Final Step - Restart Apache
-
-     sudo service apache2 restart
-***
