@@ -40,7 +40,30 @@ STACK has a front end that hasn't been tested much. It requires some additional 
      
 ## Setup stack.conf in ```sites-available/```
 
-Copy the file /etc/apache2/sites-available/stack.conf verbatim and you should be good to go!
+## Create the file /etc/apache2/sites-available/stack.conf. 
+Replace $YOUR_SERVER_NAME with your server address and $ADMIN_EMAIL with your admin's contact
+
+     <VirtualHost *:80>
+                ServerName $YOUR_SERVER_NAME
+                ServerAdmin $ADMIN_EMAIL
+                WSGIScriptAlias / /var/www/stack/run.wsgi
+                <Directory /var/www/stack/app/>
+                        Order allow,deny
+                        Allow from all
+                </Directory>
+                Alias /static /var/www/stack/app/static
+                <Directory /var/www/stack/app/static/>
+                        Order allow,deny
+                        Allow from all
+                </Directory>
+                ErrorLog ${APACHE_LOG_DIR}/error.log
+                LogLevel warn
+                CustomLog ${APACHE_LOG_DIR}/access.log combined
+     </VirtualHost>
+
+
+
+## Enable the site
 
      sudo a2ensite path/to/stack.conf
 
@@ -65,3 +88,27 @@ Copy the file /etc/apache2/sites-available/stack.conf verbatim and you should be
 # Final Step - Restart Apache
 
      sudo service apache2 restart
+     sudo a2ensite path/to/stack.conf
+
+## Install [mod_wsgi](https://www.digitalocean.com/community/tutorials/how-to-deploy-a-flask-application-on-an-ubuntu-vps)
+
+     sudo apt-get install libapache2-mod-wsgi python-dev
+     
+     sudo a2enmod wsgi
+
+# Step 6 - Install [pip](https://pip.pypa.io/en/latest/installing.html)
+
+     sudo apt-get install python-pip
+
+# Step 7 - Install STACK
+
+     git clone https://github.com/bitslabsyr/stack.git
+  
+     pip install -r
+     
+     sudo chmod a+rw /var/www/
+
+# Final Step - Restart Apache
+
+     sudo service apache2 restart
+***
