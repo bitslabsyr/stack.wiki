@@ -62,10 +62,11 @@ You will then be prompted to provide the following configuration information for
 
 * _Project Account Name_ (required): The name of your project account.
 * _Collector Name_ (required): Non-unique name to identify your collector instance.
-* _Language(s)_ (optional): A list of [BCP-47](http://tools.ietf.org/html/bcp47) language codes. If this used, the collector will only grab tweets in this language. [Learn more here](https://dev.twitter.com/streaming/overview/request-parameters#language) about Twitter language parameters.
-* _Location(s)_ (optional): A list of location coordinates. If used, we will collect all geocoded tweets within the location bounding box. Bounding boxes must consist of four lat/long pairs. [Learn more here](https://dev.twitter.com/streaming/overview/request-parameters#locations) about location formatting for the Twitter API.
-* _Terms_ (optiona): A line item list of terms for the collector to stream.
-* _API_ (required): Three options: track, follow, or none. Each collector can stream from one part of Twitter's Streaming API:
+* _Network_ (required): The network (i.e., Facebook or Twitter) which the collector will collect from. The network name should be in lower case.
+* _Language(s)_ (required): A list of [BCP-47](http://tools.ietf.org/html/bcp47) language codes. If this used, the collector will only grab tweets in this language. [Learn more here](https://dev.twitter.com/streaming/overview/request-parameters#language) about Twitter language parameters. If no language parameter is needed, enter "none".
+* _Location(s)_ (required): A list of location coordinates. If used, we will collect all geocoded tweets within the location bounding box. Bounding boxes must consist of four lat/long pairs. [Learn more here](https://dev.twitter.com/streaming/overview/request-parameters#locations) about location formatting for the Twitter API. If no location parameter is needed, enter "none".
+* _Terms_ (optional): A line item list of terms for the collector to stream. If using more than one term, they can be inserted in a single line, separated by commas, but do not place spaces between the comma and the term (i.e., list,of,terms rather than list, of, terms).
+* _API_ (required): Three options: track, follow, or none. The option must be entered lower case. Each collector can stream from one part of Twitter's Streaming API:
     * **Track**: Collects all mentions (hashtags included) for a given list of terms.
     * **Follow**: Collects all tweets, retweets, and replies for a given use handle. Each term must be a valid Twitter screen name.
     * **None**: Only choose this option if you have not inputted a terms list and are collecting for a given set of language(s) and/or location(s). If you do not track a terms list, make sure you are tracking at least one language or location.
