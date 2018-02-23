@@ -1,6 +1,6 @@
-**Installation**
+**1. Installation**
 
-**UBUNTU 14.x**
+**For UBUNTU 14.x**
 
 Install git
 
@@ -10,7 +10,7 @@ Install pip
 
 https://www.liquidweb.com/kb/how-to-install-pip-on-ubuntu-14-04-lts/
 
-**UBUNTU 16.x**
+**For UBUNTU 16.x**
 
 Install pip
 
@@ -20,7 +20,7 @@ Upgrade Celery
 
 sudo pip install --upgrade celery
 
-**Problems with MongoDB**
+**2. Problems with MongoDB**
 
 Start MongoDB on boot
 
@@ -31,7 +31,10 @@ Limit Preferences
 https://docs.mongodb.com/manual/reference/ulimit/
 http://serverfault.com/questions/626978/mongodb-error-out-of-file-descriptors-waiting-one-second-before-trying-to-acc
 
-**Problems with MongoDB Authentication**
+Unclean Shutdown (If the service is terminated, crashed or whatever reasons, the lock file will not be removed and so we have to remove it manually before starting the service)
+   sudo rm /var/lib/mongodb/mongod.lock
+
+**3. Problems with MongoDB Authentication**
 
 Make sure MongoDB uses schema 3:
 
@@ -40,3 +43,10 @@ Make sure MongoDB uses schema 3:
 Then create a new user
  
   db.createUser({user: USERNAME, pwd: PWD, roles: [{role: "root", db: "admin"}]})
+
+Enable the authentication
+  - Edit the config file: sudo pico /etc/mongod.conf 
+  - Uncomment:
+      security:
+      authorization: enabled
+  - Restart the service: sudo service mongod restart
