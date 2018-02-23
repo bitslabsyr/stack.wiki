@@ -28,23 +28,18 @@
 
 ## Limit Preferences
 
-https://docs.mongodb.com/manual/reference/ulimit/
-http://serverfault.com/questions/626978/mongodb-error-out-of-file-descriptors-waiting-one-second-before-trying-to-acc
+* https://docs.mongodb.com/manual/reference/ulimit/
+* http://serverfault.com/questions/626978/mongodb-error-out-of-file-descriptors-waiting-one-second-before-trying-to-acc
 
-Unclean Shutdown (If the service is terminated, crashed or whatever reasons, the lock file will not be removed and so we have to remove it manually before starting the service)
-   sudo rm /var/lib/mongodb/mongod.lock
+## Unclean Shutdown 
+* If the service is terminated, crashed or whatever reasons, the lock file will not be removed and so we have to remove it manually before starting the service
+* sudo rm /var/lib/mongodb/mongod.lock
 
-**3. Problems with MongoDB Authentication**
+# **3. Problems with MongoDB Authentication**
 
-Make sure MongoDB uses schema 3:
-
-  db.system.version.save({ "_id" : "authSchema", "currentVersion" : 3 })
-
-Then create a new user
- 
-  db.createUser({user: USERNAME, pwd: PWD, roles: [{role: "root", db: "admin"}]})
-
-Enable the authentication
+* Make sure MongoDB uses schema 3: db.system.version.save({ "_id" : "authSchema", "currentVersion" : 3 })
+* Then create a new user: db.createUser({user: USERNAME, pwd: PWD, roles: [{role: "root", db: "admin"}]})
+* Enable the authentication
   - Edit the config file: sudo pico /etc/mongod.conf 
   - Uncomment:
       security:
