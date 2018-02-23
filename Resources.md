@@ -1,32 +1,32 @@
-**1. Installation**
+# **1. Installation**
 
-**For UBUNTU 14.x**
+## **For UBUNTU 14.x**
 
-Install git
+### Install git
 
-https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-14-04
+* https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-14-04
 
-Install pip
+### Install pip
 
-https://www.liquidweb.com/kb/how-to-install-pip-on-ubuntu-14-04-lts/
+* https://www.liquidweb.com/kb/how-to-install-pip-on-ubuntu-14-04-lts/
 
-**For UBUNTU 16.x**
+## **For UBUNTU 16.x**
 
-Install pip
+### Install pip
 
-sudo apt-get install python-pip
+* sudo apt-get install python-pip
 
-Upgrade Celery
+### Upgrade Celery
 
-sudo pip install --upgrade celery
+* sudo pip install --upgrade celery
 
-**2. Problems with MongoDB**
+# **2. Problems with MongoDB**
 
-Start MongoDB on boot
+## Start MongoDB on boot
 
-https://www.howtoforge.com/tutorial/install-mongodb-on-ubuntu-16.04/
+* https://www.howtoforge.com/tutorial/install-mongodb-on-ubuntu-16.04/
 
-Limit Preferences
+## Limit Preferences
 
 https://docs.mongodb.com/manual/reference/ulimit/
 http://serverfault.com/questions/626978/mongodb-error-out-of-file-descriptors-waiting-one-second-before-trying-to-acc
