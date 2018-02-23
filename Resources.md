@@ -44,6 +44,6 @@
 * Enable the authentication
   - Edit the config file: sudo pico /etc/mongod.conf 
   - Uncomment:
-  - security:
-  - authorization: enabled
+    - security:
+    - authorization: enabled
   - Restart the service: sudo service mongod restart
