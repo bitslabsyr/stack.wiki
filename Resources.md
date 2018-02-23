@@ -38,12 +38,12 @@
 # **3. Problems with MongoDB Authentication**
 
 * Make sure MongoDB uses schema 3
-- db.system.version.save({ "_id" : "authSchema", "currentVersion" : 3 })
+  - db.system.version.save({ "_id" : "authSchema", "currentVersion" : 3 })
 * Then create a new user
-- db.createUser({user: USERNAME, pwd: PWD, roles: [{role: "root", db: "admin"}]})
+  - db.createUser({user: USERNAME, pwd: PWD, roles: [{role: "root", db: "admin"}]})
 * Enable the authentication
   - Edit the config file: sudo pico /etc/mongod.conf 
   - Uncomment:
       security:
-      authorization: enabled
+         authorization: enabled
   - Restart the service: sudo service mongod restart
