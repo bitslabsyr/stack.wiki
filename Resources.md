@@ -45,6 +45,8 @@
 ## Unclean Shutdown 
 * If the service is terminated, crashed or whatever reasons, the lock file will not be removed and so we have to remove it manually before starting the service
 * sudo rm /var/lib/mongodb/mongod.lock
+* Sometimes you will also need to manually remove a port file
+* sudo rm /tmp/mongodb-27017.sock
 
 # **3. Problems with MongoDB Authentication**
 
