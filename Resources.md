@@ -31,7 +31,7 @@
 
         tcp   0   0 0.0.0.0:27017   0.0.0.0:* LISTEN 11598/mongod    ;Example output
 
-** 2.	sudo kill -9 <PID> ; ex. 11598
+** 2.	sudo kill -9 PID ; ex. 11598
 
 ** 3.	sudo mongod --fork --dbpath /var/lib/mongodb --smallfiles --logpath /var/log/mongodb.log --logappend
 
