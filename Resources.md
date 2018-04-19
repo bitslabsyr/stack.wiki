@@ -27,12 +27,10 @@
 * https://www.howtoforge.com/tutorial/install-mongodb-on-ubuntu-16.04/
 * If MongoDB could not be started with sudo service mongod start:
 FIX MongoDB
-1.	sudo netstat -lpn | grep :27017 ;list the running mongo process 
-
-tcp   0   0 0.0.0.0:27017   0.0.0.0:* LISTEN 11598/mongod    ; Example output
-
-2.	sudo kill -9 <PID> ; ex. 11598
-3.	sudo mongod --fork --dbpath /var/lib/mongodb --smallfiles --logpath /var/log/mongodb.log --logappend
+** 1.	sudo netstat -lpn | grep :27017 ;list the running mongo process 
+        tcp   0   0 0.0.0.0:27017   0.0.0.0:* LISTEN 11598/mongod    ; Example output
+** 2.	sudo kill -9 <PID> ; ex. 11598
+** 3.	sudo mongod --fork --dbpath /var/lib/mongodb --smallfiles --logpath /var/log/mongodb.log --logappend
 
 
 
