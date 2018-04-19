@@ -29,7 +29,7 @@
 FIX MongoDB
 ** 1.	sudo netstat -lpn | grep :27017 ;list the running mongo process 
 
-        tcp   0   0 0.0.0.0:27017   0.0.0.0:* LISTEN 11598/mongod    ; Example output
+        tcp   0   0 0.0.0.0:27017   0.0.0.0:* LISTEN 11598/mongod    ;Example output
 
 ** 2.	sudo kill -9 <PID> ; ex. 11598
 
