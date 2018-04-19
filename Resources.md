@@ -33,7 +33,7 @@
 
 ** 2.	sudo kill -9 PID ; ex. 11598
 
-** 3.	sudo mongod --fork --dbpath /var/lib/mongodb --smallfiles --logpath /var/log/mongodb.log --logappend
+** 3.	sudo mongod --fork --dbpath /var/lib/mongodb --smallfiles --logpath /var/log/mongodb.log --logappend --config /etc/mongod.conf
 
 
 
