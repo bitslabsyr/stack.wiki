@@ -24,21 +24,35 @@ Next, make sure to install the required Python libraries  outlined in the _requi
 
 ## Step 2) Configuration & Setup
 
-STACK is built to work with MongoDB. The app stores most configuration information in Mongo, however we also use a configuration (.ini) file to manage some parts of the collection process from the Streaming API. Before getting started with STACK, you'll need to do the following:
+STACK is built to work with MongoDB. The app stores configuration information in Mongo. Before getting started with STACK, you'll need to do the following:
 
+* Modify the main config file
 * Setup a project account
-* Edit the master configuration file
 * Create & start a collector
 
 These steps are detailed below.
+
+**Modify the main config file**
+
+STACK is closely integrated with Mongo. The first step is to make sure that STACK can interact with Mongo, having read and write permissions. If you don't have user authentication enabled for Mongo, you should strongly consider [enabling that security measure](https://docs.mongodb.com/v3.4/tutorial/enable-authentication/).
+
+After cloning the STACK repo to your local machine, move into the main directory:
+
+    cd stack
+    
+Then, open the config file using vim (or another command line text editor):
+
+	vi config.py
+	
+The first section of this file contains information that STACK uses to connect to Mongo. If you have user authentication enabled, "AUTH" should equal "True" (this is the default setting). Replace the fields for "USERNAME" and "PASSWORD" with the actual username and corresponding password used to authenticate in Mongo.
+If you do not have user authentication enabled and you decide not to [enable it](https://docs.mongodb.com/v3.4/tutorial/enable-authentication/), change "AUTH = True" to "AUTH = False".
 
 **Project Account Setup**
 
 STACK uses "project accounts" to maintain ownership over collection processes. A project account can own multiple collection processes that run concurrently.
 
-After cloning the STACK repo to your local machine, move into the main directory and activate the _setup.py_ script:
+To create a project, activate the _setup.py_ script:
 
-    cd stack
     sudo python __main__.py db create_project
 
 The setup script initializes the Mongo database with important configuration information, as well as creates your user account. The script will prompt you for the following information:
@@ -62,12 +76,12 @@ You will then be prompted to provide the following configuration information for
 
 * _Project Account Name_ (required): The name of your project account.
 * _Collector Name_ (required): Non-unique name to identify your collector instance.
-* _Network_ (required): The network (i.e., Facebook or Twitter) which the collector will collect from. The network name should be in lower case.
+* _Network_ (required): The network (i.e., Facebook or Twitter) which the collector will collect from. The network name must be in lower case.
 * _Language(s)_ (required): A list of [BCP-47](http://tools.ietf.org/html/bcp47) language codes. If this used, the collector will only grab tweets in this language. [Learn more here](https://dev.twitter.com/streaming/overview/request-parameters#language) about Twitter language parameters. If no language parameter is needed, enter "none".
 * _Location(s)_ (required): A list of location coordinates. If used, we will collect all geocoded tweets within the location bounding box. Bounding boxes must consist of four lat/long pairs. [Learn more here](https://dev.twitter.com/streaming/overview/request-parameters#locations) about location formatting for the Twitter API. If no location parameter is needed, enter "none".
 * _Terms_ (optional): A line item list of terms for the collector to stream. If using more than one term, they can be inserted in a single line, separated by commas, but do not place spaces between the comma and the term (i.e., "list,of,terms" rather than "list, of, terms").
-* _API_ (required): Three options: track, follow, or none. The option must be entered lower case. Each collector can stream from one part of Twitter's Streaming API:
-    * **Track**: Collects all mentions (hashtags included) for a given list of terms.
+* _API_ (required): Three options: track, follow, or none. The option must be entered lower case. Each collector can stream from one part of [Twitter's Streaming API](https://developer.twitter.com/en/docs/tweets/filter-realtime/guides/basic-stream-parameters):
+    * **Track**: Collects tweets that contain any of a given list of terms in the tweet text (including hashtags, mentions, and URLs).
     * **Follow**: Collects all tweets, retweets, and replies for a given use handle. Each term must be a valid Twitter screen name.
     * **None**: Only choose this option if you have not inputted a terms list and are collecting for a given set of language(s) and/or location(s). If you do not track a terms list, make sure you are tracking at least one language or location.
 * _OAuth Information_: Four keys used to authenticate with the Twitter API. To get consumer & access tokens, first register your app on [https://dev.twitter.com/apps/new](https://dev.twitter.com/apps/new). Navigate to Keys and Access Tokens and click "Create my access token." **NOTE** - Each collector needs to have a unique set of access keys, or else the Streaming API will limit your connection. The four keys include:
@@ -78,15 +92,6 @@ You will then be prompted to provide the following configuration information for
 
 _A note on location tracking_: Location tracking with Twitter is an OR filter. We will collect all tweets that match other filters (such as a terms list or a language identifier) OR tweets in the given location. Please plan accordingly.
 
-**Config File**
-
-As of v1.0, most configuration information has been moved away from .ini files and into Mongo. However, we still use the config file to maintain rollover rates for data collection. First, open the config file:
-
-    vim ./stack/twitter/platform.ini
-
-Edit the following key line items:
-
-* _tweets_file_date_frmt_: The rollover rate for the collection file (minutes, hours, or days). By default it is set to hours, our suggest rate for production use.
 
 ## Step 3) Starting STACK
 
