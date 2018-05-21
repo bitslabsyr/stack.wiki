@@ -44,10 +44,13 @@ These steps are detailed below.
 **Modify the main config file**
 
 STACK is closely integrated with Mongo. The first step is to make sure that STACK can interact with Mongo, having read and write permissions. If you don't have user authentication enabled for Mongo, you should strongly consider [enabling that security measure](https://docs.mongodb.com/v3.4/tutorial/enable-authentication/). Note that the version of pymongo used by STACK requires that Mongo uses [MONGODB-CR](https://docs.mongodb.com/manual/core/security-mongodb-cr/) as the authentication schema. As of Mongo 3.0, the default authentication schema is SCRAM, which is incompatible with STACK. If you use authentication on Mongo, you *must* ensure that the authentication schema is correct:
-1) Disable authentication, then restart Mongo
+1) Comment out the the authentication line in the config file, /etc/mongod.conf, then restart Mongo:
+    sudo service mongod restart
 2) Enter the Mongo shell
 3) Use the admin db
-4) Enter the following command: db.system.version.save({ "_id" : "authSchema", "currentVersion" : 3 })
+    use admin
+4) Enter the following command: 
+    db.system.version.save({ "_id" : "authSchema", "currentVersion" : 3 })
 5) Create a Mongo user with appropriate permissions
 6) Enable authentication, then restart Mongo
 
