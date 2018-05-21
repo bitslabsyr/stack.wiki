@@ -52,6 +52,7 @@ STACK is closely integrated with Mongo. The first step is to make sure that STAC
     db.system.version.save({ "_id" : "authSchema", "currentVersion" : 3 })
 5) Create a Mongo user with appropriate permissions
 6) Enable authentication, then restart Mongo
+  
 After cloning the STACK repo to your local machine, move into the main directory:
 
     cd stack
