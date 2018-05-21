@@ -16,7 +16,16 @@ First, clone this repo to your local machine:
 
     sudo git clone https://github.com/bitslabsyr/stack.git
 
-Next, make sure to install the required Python libraries  outlined in the _requirements.txt_ file. We use pip to install and manage dependencies:
+Next, make sure to install the required Python libraries  outlined in the _requirements.txt_ file. Check to see if pip is installed:
+
+    sudo pip --version
+
+If you don't get a version back, install pip:
+
+    sudo apt-get update
+    sudo apt-get install python-pip
+
+We use pip to install and manage dependencies:
 
     sudo pip install -r requirements.txt
 
