@@ -51,8 +51,8 @@ STACK is closely integrated with Mongo. The first step is to make sure that STAC
     "use admin" command
 5) Enter the following command: 
     db.system.version.save({ "_id" : "authSchema", "currentVersion" : 3 })
-6) Create a Mongo user with appropriate permissions, "db.createUser({user:"USERNAME",pwd:"PASSWORD",roles: [{role:"root", db: "admin"}]})"
-7) If user exists drop the user and try again with "use admin", "db.dropUser('user')", and repeat step 5.
+6) Create a Mongo user with appropriate permissions, "db.createUser({user:"YOUR_USERNAME",pwd:"YOUR_PASSWORD",roles: [{role:"root", db: "admin"}]})"
+7) If user exists drop the user and try again with "use admin", "db.dropUser('YOUR_USERNAME')", and repeat step 6.
 8) Re-enable authentication (do the opposite of step 1) . 
 9) restart Mongo
  
