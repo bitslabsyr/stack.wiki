@@ -233,7 +233,7 @@ Once a collector has been created, call this method to update the given collecto
 
 _CLI Syntax_
 
-    sudo python __main__.py update_collector_detail [collector_param]
+    sudo python __main__.py db update_collector_detail [collector_param]
 
 _Collector Params_
 
