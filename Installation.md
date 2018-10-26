@@ -77,7 +77,7 @@ To create a project, activate the _setup.py_ script:
 
 The setup script initializes the Mongo database with important configuration information, as well as creates your user account. The script will prompt you for the following information:
 
-* _Project Name_: A unique account name for your project. STACK calls all login accounts "projects" and allows for multiple projects at once.
+* _Project Name_: A unique account name for your project. (We recommend NOT using underscores in your project name as it could cause trouble with STACKzip.) STACK calls all login accounts "projects" and allows for multiple projects at once.
 * _Password_: A password for your project account.
 * _Email_: An email for used for project notifications.
 * _Description_: A short description for your project account.
