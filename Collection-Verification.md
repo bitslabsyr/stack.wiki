@@ -5,6 +5,8 @@ There are multiple things that need to be checked to verify that all three of th
 ## Check processes on the Ubuntu command line: 
 
     ps –aux | grep python
+or use:
+    ps -ef | grep python
  
 Verify that three processes are running that look like:
 
