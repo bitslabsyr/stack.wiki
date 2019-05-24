@@ -54,12 +54,12 @@ Execute the command to count the tweets in the database:
 
     db.tweets.count
 
-Exit mongo
+Here, if the collector, process, and inserter are functioning correctly and there are expected tweets, we should see a number greater than zero. Check to make sure this number is expected. If it is, exit mongo.
 
-*you should be back the Ubuntu command line
+You should be back the Ubuntu command line
 
 ## Check files:
-If all three of the processes are running and working correctly, then specific files should exist in key directories. 
+If all three of the processes are running and working correctly, then specific files should exist in key directories on the server. 
 
 Navigate to the stack directory and the network collector.
     /home/wacekav/stack/stack/twitter
