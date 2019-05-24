@@ -46,9 +46,13 @@ In mongo, to see available databases execute the command:
 
 Identify the database you want to check, e.g. POTUS1_54cc09df1ed75a10b8ca9f07
 
-Execute the command: use POTUS1_54cc09df1ed75a10b8ca9f07
+Execute the command to move into this database directory: 
 
-Execute the command: db.tweets.count
+    use POTUS1_54cc09df1ed75a10b8ca9f07
+
+Execute the command to count the tweets in the database: 
+
+    db.tweets.count
 
 Exit mongo
 
