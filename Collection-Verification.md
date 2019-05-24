@@ -9,7 +9,7 @@ or use:
 
     ps -ef | grep python
  
-Verify that three processes are running that look like:
+## Verify that at least three processes are running for every project id:
 
     python __main__.py controller collect restart 54ccfc300603632dcbdff02c 54ccfc660603632dd2ccf1a4
 
