@@ -17,11 +17,11 @@ Verify that three processes are running that look like:
 
     python __main__.py controller insert start 54ccfc300603632dcbdff02c twitter
 
-*If one or more of these is missing, something is broken
+There should be a "collect" line for every collection in every project that is running. 
 
-*For clarity, there should be a "collect" line for every collection in every project that is running. However, there should be a "process" and "insert" line for every project that is running.
+However, there should be a "process" and "insert" line for every project that is running. 
 
-*Note that if the machine has multiple collections running there can be more than 3 of these, but there should be three running for each active collection.
+If any of these python processes are not running, then something is not working.
 
 ## Check mongo: 
 From the command line, execute: 
