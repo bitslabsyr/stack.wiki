@@ -38,7 +38,7 @@ From here, you may need to use authorization with the following depending upon m
 
     db.auth('<username>','<password>')
 
-If '1' is outputted with the inputted username and password, then these credentials worked. Otherwise, retry.
+If '1' is outputted with the inputted username and password, then these credentials worked. Otherwise, retry. If mongo is not built with security, then you should bypass this step.
 
 In mongo, to see available databases execute the command: 
 
