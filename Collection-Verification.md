@@ -30,11 +30,17 @@ NOTE: Just because these python lines are running does not mean they are getting
 ## Check mongo: 
 From the command line, execute: 
 
-    mongo
+    mongo admin
 
 *if mongo does not open, the process may have failed
 
-From within mongo, execute the command: 
+From here, you may need to use authorization with the following:
+
+    db.auth('<username>','<password>')
+
+If '1' is outputted from the above, then these credentials worked. Otherwise, retry.
+
+In mongo, to see available databases execute the command: 
 
     show dbs
 
