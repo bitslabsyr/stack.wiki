@@ -65,7 +65,7 @@ If the collector's, inserter's, and processor's are running and working correctl
 
 Navigate to the location of the stack directory and the network collector. E.G.:
 
-    cd /home/bits/stack/twitter
+    cd /home/bits/stack/data
 
 ### Raw collection files:
 We generally expect one .json file in the raw director. If no files exist, the collector may not be working. If more than one file exists, the processor may have stopped.
