@@ -10,7 +10,7 @@ or use:
     ps -ef | grep python
  
 ## Three or more processes should be running per project id:
-After "start" or "restart" the first string is the "project id", and the second is the "collection id".
+After "start" or "restart", the first string is the "project id", and the second is the "collection id".
 
     python __main__.py controller collect restart 54ccfc300603632dcbdff02c 54ccfc660603632dd2ccf1a4
 
