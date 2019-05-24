@@ -18,11 +18,14 @@ After "start" or "restart", the first string is the "project id". The second is 
 
     python __main__.py controller insert start 54ccfc300603632dcbdff02c twitter
 
-There should be a "collect" line for every collection id in every project that is running. 
+For a detailed check:
+1. Check for a "collect" line for every collection id in every project that is running. 
 
-However, there should be a "process" and "insert" line for every project id that is running. 
+2. Check for a "process" and "insert" line for every project id that is running. 
 
-If any of these python processes are not running, then something is not working properly.
+3. If any of these python processes are not running, then something is not working properly. Otherwise, all processes are running normally.
+
+NOTE: Just because these python lines are running does not mean they are getting data. This just means that the the collect, process, and inserter scripts are running on the server.
 
 ## Check mongo: 
 From the command line, execute: 
