@@ -34,11 +34,11 @@ From the command line, execute:
 
 *if mongo does not open, the process may have failed
 
-From here, you may need to use authorization with the following:
+From here, you may need to use authorization with the following depending upon mongo security:
 
     db.auth('<username>','<password>')
 
-If '1' is outputted from the above, then these credentials worked. Otherwise, retry.
+If '1' is outputted with the inputted username and password, then these credentials worked. Otherwise, retry.
 
 In mongo, to see available databases execute the command: 
 
