@@ -6,6 +6,7 @@ There are multiple things that need to be checked to verify that all three of th
 
     ps –aux | grep python
 or use:
+
     ps -ef | grep python
  
 Verify that three processes are running that look like:
