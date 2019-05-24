@@ -19,6 +19,8 @@ Verify that three processes are running that look like:
 
 *If one or more of these is missing, something is broken
 
+*For clarity, there should be a "collect" line for every collection in every project that is running. However, there should be a "process" and "insert" line for every project that is running.
+
 *Note that if the machine has multiple collections running there can be more than 3 of these, but there should be three running for each active collection.
 
 ## Check mongo: 
