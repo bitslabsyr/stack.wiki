@@ -9,7 +9,8 @@ or use:
 
     ps -ef | grep python
  
-## Verify that at least three processes are running for every project id:
+## At least three processes should be running for every project id:
+After "start" or "restart" the first string is the "project id", and the second is the "collection id".
 
     python __main__.py controller collect restart 54ccfc300603632dcbdff02c 54ccfc660603632dd2ccf1a4
 
@@ -17,11 +18,11 @@ or use:
 
     python __main__.py controller insert start 54ccfc300603632dcbdff02c twitter
 
-There should be a "collect" line for every collection in every project that is running. 
+There should be a "collect" line for every collection id in every project that is running. 
 
-However, there should be a "process" and "insert" line for every project that is running. 
+However, there should be a "process" and "insert" line for every project id that is running. 
 
-If any of these python processes are not running, then something is not working.
+If any of these python processes are not running, then something is not working properly.
 
 ## Check mongo: 
 From the command line, execute: 
