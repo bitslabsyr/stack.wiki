@@ -68,14 +68,20 @@ Navigate to the location of the stack directory and the network collector. E.G.:
     cd /home/bits/stack/data
 
 ### Raw collection files:
-We generally expect one .json file in the raw director. If no files exist, the collector may not be working. If more than one file exists, the processor may have stopped.
-
 Navigate into the raw_tweets_<database id> directory 
-Execute command: 
+Execute command to check directories in data/: 
 
     ls
 
 *If the directory is empty, the collector is not working.
+
+If there are files here, change directory to the collector you wish to check.
+
+    cd <collector_string>
+
+Look at the files in this directory also. If no files exist, the collector may not be working. There should be a "twitter", "raw", and other directories. 
+
+Navigate into "raw" and look at the files in this directory. If more than one file exists, the processor may have stopped. We generally expect one .json file in the raw directory.
 
 Verify one or more files exist that follow the standard naming convention. Starts with date and time format: YYYYMMDD-HH-<name of collection>-<collection id>-tweets_out.json. One file in the directory should have a timestamp less than one hour old. So HH should be the current hour on the current day on at least one file. Example file name:
 
