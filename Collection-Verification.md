@@ -27,6 +27,8 @@ For a detailed check:
 
 NOTE: Just because these python lines are running does not mean they are getting data. This just means that the the collect, process, and inserter scripts are running on the server.
 
+To check to see if collections are working and going to the database, you must follow up by checking Mongo, and looking in key directories on your server.
+
 ## Check mongo: 
 From the command line, execute: 
 
@@ -59,10 +61,10 @@ Here, if the collector, process, and inserter are functioning correctly and ther
 You should be back the Ubuntu command line
 
 ## Check files:
-If all three of the processes are running and working correctly, then specific files should exist in key directories on the server. 
+If the collector's, inserter's, and processor's are running and working correctly, then specific files should exist in key directories on the server. 
 
-Navigate to the stack directory and the network collector.
-    /home/wacekav/stack/stack/twitter
+Navigate to the location of the stack directory and the network collector. E.G.:
+    /home/bits/stack/twitter
 
 ### Raw collection files:
 We generally expect one .json file in the raw director. If no files exist, the collector may not be working. If more than one file exists, the processor may have stopped.
